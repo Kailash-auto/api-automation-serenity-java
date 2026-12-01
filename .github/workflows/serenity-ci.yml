@@ -1,0 +1,62 @@
+name: Serenity BDD CI
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  test-and-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21 and cache Maven
+        uses: actions/setup-java@v6
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Run Serenity tests
+        run: mvn -B test
+
+      - name: Check 90% pass rate
+        run: |
+          python3 -c '
+          import glob, sys, xml.etree.ElementTree as ET
+
+          files = glob.glob("target/surefire-reports/TEST-*.xml")
+          if not files:
+              print("No Surefire XML reports found.")
+              sys.exit(1)
+
+          total = failed = errors = 0
+          for f in files:
+              root = ET.parse(f).getroot()
+              total += int(root.attrib.get("tests", 0))
+              failed += int(root.attrib.get("failures", 0))
+              errors += int(root.attrib.get("errors", 0))
+
+          passed = total - failed - errors
+          rate = (passed / total) * 100 if total > 0 else 0.0
+          print(f"Passed: {passed}/{total} ({rate:.2f}%)")
+
+          if rate < 90.0:
+              print("Pass rate is below 90% threshold.")
+              sys.exit(1)
+          '
+
+      - name: Generate Serenity aggregate report
+        if: always()
+        run: mvn -B serenity:aggregate
+
+      - name: Upload Serenity report artifact
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: serenity-report
+          path: target/site/serenity/
+          if-no-files-found: warn
