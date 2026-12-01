@@ -1,0 +1,13 @@
+{
+
+    "id": 1,
+    "firstName": "Priya",
+    "lastName": "Rossi",
+    "username": "priya.rossi1",
+    "email": "priya.rossi@qalabs.dev",
+    "role": "engineer",
+    "status": "invited",
+    "avatar": "https://testing.qaautomationlabs.com/api/v1/avatars/u1.svg",
+    "createdAt": "2025-10-27T14:38:31+00:00"
+
+}

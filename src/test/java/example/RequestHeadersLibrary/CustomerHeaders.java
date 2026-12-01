@@ -14,6 +14,12 @@ public abstract class CustomerHeaders {
                 .baseUri(baseURI).basePath(basePath);
     }
 
+    public static RequestSpecification validCustomerSpecificationWithToken(final String basePath, final String baseURI, final String token) {
+        return SerenityRest.given().contentType(contentType)
+                .header("x-access-token",token)
+                .baseUri(baseURI).basePath(basePath);
+    }
+
  /*   .header("x-customer-type", "DIY")
                 .header(xApiVersionKey, X_API_VERSION)*/
 

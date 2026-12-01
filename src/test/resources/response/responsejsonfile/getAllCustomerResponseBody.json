@@ -1,0 +1,67 @@
+{
+  "type": "object",
+  "required": ["data", "pagination", "meta"],
+  "additionalProperties": false,
+  "properties": {
+    "data": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "username",
+          "email",
+          "role",
+          "status",
+          "avatar",
+          "createdAt"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "integer" },
+          "firstName": { "type": "string" },
+          "lastName": { "type": "string" },
+          "username": { "type": "string" },
+          "email": { "type": "string" },
+          "role": { "type": "string" },
+          "status": { "type": "string" },
+          "avatar": { "type": "string" },
+          "createdAt": { "type": "string" }
+        }
+      }
+    },
+    "pagination": {
+      "type": "object",
+      "required": [
+        "page",
+        "pageSize",
+        "totalItems",
+        "totalPages",
+        "hasNext",
+        "hasPrev"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "page": { "type": "integer" },
+        "pageSize": { "type": "integer" },
+        "totalItems": { "type": "integer" },
+        "totalPages": { "type": "integer" },
+        "hasNext": { "type": "boolean" },
+        "hasPrev": { "type": "boolean" }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["requestId", "responseTimeMs", "timestamp", "apiVersion"],
+      "additionalProperties": false,
+      "properties": {
+        "requestId": { "type": "string" },
+        "responseTimeMs": { "type": "number" },
+        "timestamp": { "type": "string" },
+        "apiVersion": { "type": "string" }
+      }
+    }
+  }
+}

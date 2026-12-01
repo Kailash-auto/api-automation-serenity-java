@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": ["id", "name", "data", "price"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "integer"
+    },
+    "name": {
+      "type": "string"
+    },
+    "data": {
+      "type": "object",
+      "required": ["color", "capacity"],
+      "additionalProperties": false,
+      "properties": {
+        "color": {
+          "type": "string"
+        },
+        "capacity": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}
