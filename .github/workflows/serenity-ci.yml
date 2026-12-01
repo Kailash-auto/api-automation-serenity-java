@@ -5,9 +5,17 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
   test-and-report:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -53,10 +61,13 @@ jobs:
         if: always()
         run: mvn -B serenity:aggregate
 
-      - name: Upload Serenity report artifact
+      - name: Upload Pages artifact
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: serenity-report
           path: target/site/serenity/
-          if-no-files-found: warn
+
+      - name: Deploy Serenity report to GitHub Pages
+        if: always()
+        id: deployment
+        uses: actions/deploy-pages@v4
